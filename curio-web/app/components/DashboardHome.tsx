@@ -617,7 +617,12 @@ useEffect(() => {
 
   const handleLogout = async () => {
     setProfileMenuOpen(false);
-    await signOut({ redirectUrl: "/sign-in" });
+    try {
+      await signOut({ redirectUrl: "/sign-in" });
+    } catch (e) {
+      console.error("Logout failed:", e);
+      window.location.href = "/sign-in";
+    }
   };
 
 
@@ -780,7 +785,7 @@ useEffect(() => {
                 </button>
 
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-2 z-[100]" role="menu">
                     <button className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors text-left">
                       <UserIcon className="w-5 h-5 text-gray-600" />
                       <span>User Information</span>
@@ -795,7 +800,12 @@ useEffect(() => {
                     </button>
                     <div className="border-t border-gray-200 my-2" />
                     <button
-                      onClick={handleLogout}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleLogout();
+                      }}
                       className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 text-red-600 transition-colors text-left"
                     >
                       <LogOut className="w-5 h-5" />
@@ -807,10 +817,11 @@ useEffect(() => {
             </div>
           </div>
 
-          {/* Close profile menu when clicking anywhere else */}
+          {/* Close profile menu when clicking outside (behind dropdown so menu stays clickable) */}
           {profileMenuOpen && (
             <button
-              className="fixed inset-0 z-40 cursor-default"
+              type="button"
+              className="fixed inset-0 z-[90] cursor-default"
               onClick={() => setProfileMenuOpen(false)}
               aria-hidden
             />
@@ -819,6 +830,30 @@ useEffect(() => {
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Simulator projects (Arduino cloud) - first so it’s visible without scrolling */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Circuit simulator</h2>
+          <Link
+            href="/projects/simulator"
+            className="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
+          >
+            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center group-hover:bg-sky-200 transition-colors">
+              <Wrench className="w-7 h-7 text-sky-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-sky-700">
+                Simulator projects (Arduino cloud)
+              </h3>
+              <p className="text-gray-600 text-sm mt-1">
+                Create and open circuit projects. Edit diagrams and code; changes are saved to your account.
+              </p>
+            </div>
+            <span className="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-medium group-hover:bg-sky-700 transition-colors">
+              Open
+            </span>
+          </Link>
+        </div>
+
         {/* Tabs */}
         <div className="mb-8">
           <div className="flex items-center gap-6 mb-4">
@@ -1072,35 +1107,40 @@ useEffect(() => {
           )}
         </div>
 
-        {/* Simulator projects (Arduino cloud) - your circuit simulator with saved code */}
-        <div className="mb-10">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Circuit simulator</h2>
-          <Link
-            href="/projects/simulator"
-            className="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center group-hover:bg-sky-200 transition-colors">
-              <Wrench className="w-7 h-7 text-sky-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-sky-700">
-                Simulator projects (Arduino cloud)
-              </h3>
-              <p className="text-gray-600 text-sm mt-1">
-                Create and open circuit projects. Edit diagrams and code; changes are saved to your account.
-              </p>
-            </div>
-            <span className="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-medium group-hover:bg-sky-700 transition-colors">
-              Open
-            </span>
-          </Link>
-        </div>
-
         {/* Available Projects */}
         <div>
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Available Projects</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Project that uses our simulator (not Wokwi) */}
+            <Link
+              href="/projects/circuit-simulator"
+              className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
+            >
+              <div className="w-full h-48 bg-sky-100 flex items-center justify-center">
+                <Wrench className="w-16 h-16 text-sky-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <div className="p-5">
+                <div className="flex items-start justify-between mb-2 gap-3">
+                  <h3 className="flex-1 text-gray-900 font-semibold">Simple circuit project</h3>
+                  <span className="px-2 py-1 rounded text-xs whitespace-nowrap bg-green-100 text-green-700">
+                    Beginner
+                  </span>
+                </div>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Create and edit circuits in the Curio simulator. Diagram and code are saved to your account.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-gray-500">
+                    <Clock className="w-4 h-4" />
+                    <span className="text-sm">Open-ended</span>
+                  </div>
+                  <span className="px-4 py-2 bg-sky-50 text-sky-700 rounded-lg group-hover:bg-sky-100 transition-colors inline-flex items-center text-sm font-medium">
+                    Learn more
+                  </span>
+                </div>
+              </div>
+            </Link>
             {availableProjects.map((project) => (
               <div
                 key={project.id}

@@ -53,10 +53,10 @@ export default function ProjectsPage() {
           Choose a project to get started.
         </p>
         <Link
-          href="/projects/simulator"
+          href="/projects/circuit-simulator"
           className="inline-block px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700"
         >
-          Simulator projects (Arduino cloud)
+          Circuit simulator projects
         </Link>
       </main>
     </div>

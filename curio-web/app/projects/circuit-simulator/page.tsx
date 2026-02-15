@@ -1,11 +1,11 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { Button } from "../../components/ui/button";
 
 /**
- * Project page for "Circuit simulator" – uses our simulator (curio-circuit-sim), not Wokwi.
- * Sends users to the simulator list to create or open a project; the actual embed is at
- * /projects/simulator/[projectId].
+ * Project detail page for "Circuit simulator" – same flow as FocusBoard:
+ * detail → intro → lesson. Lesson uses Curio simulator (not Wokwi).
  */
 export default async function CircuitSimulatorProjectPage() {
   const { userId } = await auth();
@@ -16,10 +16,10 @@ export default async function CircuitSimulatorProjectPage() {
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Link
-            href="/dashboard"
+            href="/projects"
             className="text-sky-600 hover:text-sky-700 font-medium"
           >
-            ← Back to Dashboard
+            ← Back to Projects
           </Link>
         </div>
       </div>
@@ -33,17 +33,31 @@ export default async function CircuitSimulatorProjectPage() {
             <h1 className="text-4xl font-semibold mt-4 mb-4">
               Simple circuit project
             </h1>
-            <p className="text-lg text-indigo-100 mb-8">
-              Create and edit Arduino circuits in the browser. Your diagrams and
+            <p className="text-lg text-indigo-100 mb-6">
+              Create and edit circuits in the browser. Your diagrams and
               code are saved to your account. Use the Curio circuit simulator
-              (no Wokwi) so you can pick up where you left off on any device.
+              so you can pick up where you left off on any device.
             </p>
-            <Link
-              href="/projects/simulator"
-              className="inline-flex items-center px-6 py-3 bg-white text-indigo-900 font-medium rounded-lg hover:bg-gray-100 transition-colors"
-            >
-              Open simulator projects
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/projects/circuit-simulator/intro">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="bg-white text-indigo-900 hover:bg-gray-100"
+                >
+                  Start Learning
+                </Button>
+              </Link>
+              <Link href="/projects/simulator">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white text-indigo-900 hover:bg-white/10 hover:text-white"
+                >
+                  Open simulator projects
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -54,16 +68,15 @@ export default async function CircuitSimulatorProjectPage() {
             How it works
           </h2>
           <ul className="list-disc list-inside text-gray-600 space-y-2">
-            <li>Create a new project or open an existing one.</li>
-            <li>Edit the circuit diagram and Arduino code in the simulator.</li>
-            <li>Save to store your work; it’s tied to your account.</li>
-            <li>Log in on another device to continue the same project.</li>
+            <li>Start Learning to follow the guided path (intro then lesson with simulator).</li>
+            <li>Or open simulator projects to create or open a project and edit diagram and code.</li>
+            <li>Your work is saved to your account; continue on any device.</li>
           </ul>
           <Link
-            href="/projects/simulator"
+            href="/projects/circuit-simulator/intro"
             className="mt-6 inline-block px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 font-medium"
           >
-            Go to simulator projects
+            Start Learning
           </Link>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { electricStatusBoardData } from "./projects/electric-status-board/lessons/intro/electricStatusBoardData";
+import { circuitSimulatorData } from "./projects/circuit-simulator/intro/circuitSimulatorData";
 
 export type Level = "beginner" | "intermediate" | "advanced";
 
@@ -18,6 +19,14 @@ export const INTRO_REGISTRIES: Record<
       beginner: "code-beg",
       intermediate: "code-int",
       advanced: "code-adv",
+    },
+  },
+  "circuit-simulator": {
+    data: circuitSimulatorData,
+    levelToLessonSlug: {
+      beginner: "code-beg",
+      intermediate: "code-beg",
+      advanced: "code-beg",
     },
   },
 };

@@ -7,7 +7,7 @@ This doc organizes: (1) tests you should run now, (2) making “simple project�
 ## Current behavior (quick recap)
 
 - **Dashboard** (“Available Projects”) shows **lesson projects** from static data (`PROJECTS`). “Learn more” → `/projects/[slug]` (project detail with lessons; that flow may use Wokwi or other embeds).
-- **Projects** page has one link: **“Simulator projects (Arduino cloud)”** → `/projects/simulator`. There you **list/create** projects that use **your** simulator (curio-circuit-sim). Opening a project → `/projects/simulator/[projectId]` → **your** simulator in an iframe; diagram + code are **saved via the simulator API** (Vercel Blob).
+- **Projects** page has one link: **“Simulator projects (circuit simulator)”** → `/projects/circuit-simulator`. From that page you can **list/create** projects that use **your** simulator (curio-circuit-sim). Opening a project → `/projects/simulator/[projectId]` → **your** simulator in an iframe; diagram + code are **saved via the simulator API** (Vercel Blob).
 
 So: **simulator projects** already use your simulator and save files. **Lesson projects** (`/projects/[slug]`) are a different list and may still use Wokwi elsewhere in the lesson flow.
 
@@ -20,7 +20,7 @@ Use these to confirm everything works before adding features.
 | # | Task | How to test |
 |---|------|-------------|
 | 1 | **Sign-in** | Open deployed app → Sign up / Sign in → confirm redirect and no “domain not allowed”. |
-| 2 | **Simulator project flow** | Projects → “Simulator projects (Arduino cloud)” → **New project** (e.g. “My first circuit”) → open it → in the **embed** change diagram or code → **Save** → reload page and confirm changes persist. |
+| 2 | **Simulator project flow** | Projects → “Simulator projects (circuit simulator)” → **New project** (e.g. “My first circuit”) → open it → in the **embed** change diagram or code → **Save** → reload page and confirm changes persist. |
 | 3 | **Per-user isolation** | With two accounts: create a simulator project in each; confirm each user only sees their own list. |
 
 If any of these fail, fix env (Clerk, `NEXT_PUBLIC_SIMULATOR_*`) or API before Phase 2.

@@ -54,7 +54,7 @@ Trigger a deploy (push a commit or **Deployments → Redeploy**). After the buil
 
 ## 5. Test
 
-Open the deployed URL → sign in → **Projects** → **Simulator projects (Arduino cloud)** → create a project → open the simulator embed and confirm load/save works.
+Open the deployed URL → sign in → **Projects** → **Circuit simulator projects** → create a project → open the simulator embed and confirm load/save works.
 
 ---
 

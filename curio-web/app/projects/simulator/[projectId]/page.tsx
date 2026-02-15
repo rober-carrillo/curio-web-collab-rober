@@ -1,5 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
-import { redirect, notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getProject, getEmbedUrl } from "@/app/lib/simulatorApi";
 
@@ -10,11 +10,14 @@ export default async function SimulatorProjectPage({ params }: Props) {
   if (!userId) redirect("/sign-in");
 
   const { projectId } = await params;
-  let project;
+  let project: { id: string; name: string };
   try {
-    project = await getProject(userId, projectId);
+    const p = await getProject(userId, projectId);
+    project = { id: p.id, name: p.name || p.id };
   } catch {
-    notFound();
+    // API may return 500 (e.g. GET project not fixed on simulator) or 404; still show the page
+    // so the embed can load (project might exist in Blob from a recent create).
+    project = { id: projectId, name: projectId };
   }
 
   const embedUrl = getEmbedUrl(userId, projectId);
@@ -30,7 +33,7 @@ export default async function SimulatorProjectPage({ params }: Props) {
             ← Simulator projects
           </Link>
           <h1 className="text-lg font-semibold text-gray-900">
-            {project.name || project.id}
+            {project.name}
           </h1>
         </div>
         <a

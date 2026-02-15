@@ -9,6 +9,7 @@ import {
   createProject,
   type ProjectSummary,
 } from "@/app/lib/simulatorApi";
+import { SIMPLE_TEST_DIAGRAM, SIMPLE_TEST_CODE } from "@/app/lib/simpleTestTemplate";
 
 export default function SimulatorProjectsPage() {
   const { user, isLoaded } = useUser();
@@ -17,6 +18,7 @@ export default function SimulatorProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [creatingTemplate, setCreatingTemplate] = useState(false);
   const [newName, setNewName] = useState("");
 
   const userId = user?.id ?? null;
@@ -59,6 +61,26 @@ export default function SimulatorProjectsPage() {
     }
   };
 
+  const handleCreateFromTemplate = async () => {
+    if (!userId) return;
+    const projectId = `simple-test-${Date.now()}`;
+    setCreatingTemplate(true);
+    setError(null);
+    try {
+      await createProject(userId, {
+        projectId,
+        name: "Simple test",
+        diagram: SIMPLE_TEST_DIAGRAM,
+        code: SIMPLE_TEST_CODE,
+      });
+      router.push(`/projects/simulator/${encodeURIComponent(projectId)}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setCreatingTemplate(false);
+    }
+  };
+
   if (!isLoaded || (isLoaded && !userId)) {
     return (
       <div className="min-h-screen p-6">
@@ -81,8 +103,23 @@ export default function SimulatorProjectsPage() {
         Simulator projects
       </h1>
       <p className="text-gray-600 mb-6">
-        Create and open Arduino simulator projects stored in the cloud.
+        Create and open circuit simulator projects stored in the cloud.
       </p>
+
+      <div className="mb-6 p-4 bg-sky-50 border border-sky-200 rounded-xl">
+        <p className="text-sm font-medium text-sky-900 mb-2">Start with the default circuit</p>
+        <p className="text-sm text-gray-600 mb-3">
+          Create a project pre-loaded with the Simple test (LED + buttons + buzzer) from the simulator.
+        </p>
+        <button
+          type="button"
+          onClick={handleCreateFromTemplate}
+          disabled={creatingTemplate || creating}
+          className="px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 disabled:opacity-50 font-medium"
+        >
+          {creatingTemplate ? "Creating…" : "Create from template: Simple test"}
+        </button>
+      </div>
 
       <form onSubmit={handleCreate} className="flex gap-2 mb-8">
         <input

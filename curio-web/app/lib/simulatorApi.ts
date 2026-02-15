@@ -128,6 +128,17 @@ export async function saveCode(
   return handleResponse(res);
 }
 
-export function getEmbedUrl(userId: string, projectId: string): string {
-  return `${getOrigin()}/api/simulator/embed?userId=${encodeURIComponent(userId)}&projectId=${encodeURIComponent(projectId)}`;
+export type EmbedView = 'full' | 'code' | 'diagram';
+
+export function getEmbedUrl(
+  userId: string,
+  projectId: string,
+  view?: EmbedView
+): string {
+  const params = new URLSearchParams({
+    userId,
+    projectId,
+  });
+  if (view && view !== 'full') params.set('view', view);
+  return `${getOrigin()}/api/simulator/embed?${params.toString()}`;
 }

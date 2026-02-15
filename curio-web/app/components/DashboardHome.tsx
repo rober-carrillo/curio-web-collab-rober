@@ -25,6 +25,7 @@ import {
   Compass,
   FolderOpen,
   ArrowLeft,
+  Wrench,
 } from "lucide-react";
 
 import type { Project } from "@/app/data/projects";
@@ -1069,6 +1070,30 @@ useEffect(() => {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Simulator projects (Arduino cloud) - your circuit simulator with saved code */}
+        <div className="mb-10">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Circuit simulator</h2>
+          <Link
+            href="/projects/simulator"
+            className="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
+          >
+            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center group-hover:bg-sky-200 transition-colors">
+              <Wrench className="w-7 h-7 text-sky-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-sky-700">
+                Simulator projects (Arduino cloud)
+              </h3>
+              <p className="text-gray-600 text-sm mt-1">
+                Create and open circuit projects. Edit diagrams and code; changes are saved to your account.
+              </p>
+            </div>
+            <span className="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-medium group-hover:bg-sky-700 transition-colors">
+              Open
+            </span>
+          </Link>
         </div>
 
         {/* Available Projects */}

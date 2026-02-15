@@ -112,10 +112,12 @@ export default function SimulatorLessonEmbed({
           });
           if (!cancelled) setProjectId(DEFAULT_PROJECT_ID);
         } catch (err) {
-          if (!cancelled)
-            setError(
-              err instanceof Error ? err.message : String(err)
-            );
+          const msg = err instanceof Error ? err.message : String(err);
+          if (!cancelled && (msg.includes("already exists") || msg.includes("allowOverwrite"))) {
+            setProjectId(DEFAULT_PROJECT_ID);
+          } else if (!cancelled) {
+            setError(msg);
+          }
         }
       } finally {
         if (!cancelled) setLoading(false);

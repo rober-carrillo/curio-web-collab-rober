@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -48,9 +49,15 @@ export default function ProjectsPage() {
         <h1 className="text-2xl font-semibold text-gray-900 mb-2">
           Projects
         </h1>
-        <p className="text-gray-600">
+        <p className="text-gray-600 mb-4">
           Choose a project to get started.
         </p>
+        <Link
+          href="/projects/simulator"
+          className="inline-block px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700"
+        >
+          Simulator projects (Arduino cloud)
+        </Link>
       </main>
     </div>
   );

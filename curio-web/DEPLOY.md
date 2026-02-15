@@ -3,10 +3,18 @@
 ## 1. Create project and connect repo
 
 1. Go to [vercel.com/new](https://vercel.com/new).
-2. **Import** the GitHub repo that contains this app (CurioWebCollab or curio-web).
+2. **Import** the GitHub repo that contains this app (e.g. [rober-carrillo/curio-web-collab-rober](https://github.com/rober-carrillo/curio-web-collab-rober) or the original CurioWebCollab).
 3. **Important:** If the repo is **CurioWebCollab** (parent folder), you **must** set **Root Directory** to **`curio-web`**. The repo root is an Expo app; without this, Vercel builds the wrong app and you’ll see errors like “cannot GET /”.
 4. Under **Build & Development Settings**, ensure **Framework Preset** is **Next.js** (not “Other” or “Node.js”). The `curio-web` folder has a `vercel.json` that sets `"framework": "nextjs"` to avoid “No entrypoint found” errors.
 5. Create the project (you can add env vars in the next step).
+
+### Deploying from a specific branch
+
+If you use [rober-carrillo/curio-web-collab-rober](https://github.com/rober-carrillo/curio-web-collab-rober), the deploy branch **`deploy/curio-web-vercel`** is already pushed there. In Vercel: **Settings → Git → Production Branch** → set to **`deploy/curio-web-vercel`** or **`main`**. Deployments from that branch will be your production URL.
+
+**If GitHub shows "585 commits ahead, 1 behind main":** sync `main` to the deploy branch so they match. From the repo root (CurioWebCollab):  
+`git checkout main && git reset --hard deploy/curio-web-vercel && git push rober main --force`  
+Then use **main** as the production branch in Vercel if you prefer.
 
 ## 2. Environment variables
 
@@ -47,3 +55,15 @@ Trigger a deploy (push a commit or **Deployments → Redeploy**). After the buil
 ## 5. Test
 
 Open the deployed URL → sign in → **Projects** → **Simulator projects (Arduino cloud)** → create a project → open the simulator embed and confirm load/save works.
+
+---
+
+## Troubleshooting: "No entrypoint found"
+
+If the build fails with **No entrypoint found** (Vercel looked for app.js, index.js, server.js), Vercel is not using the Next.js builder. Fix it in the project **Settings**:
+
+1. **Root Directory** (under **General** or **Git**) must be **`curio-web`**. If it’s empty or wrong, the repo root (Expo app) is built instead.
+2. **Framework Preset** (under **Build & Development Settings**) must be **Next.js**. If it’s "Other" or "Node.js", change it to **Next.js** and leave **Build Command** and **Output Directory** as default (or empty).
+3. Save and **Redeploy**.
+
+The repo root now has a `vercel.json` that sets `framework: nextjs` and runs install/build inside `curio-web` as a fallback; the reliable fix is still **Root Directory = curio-web** and **Framework = Next.js** in the dashboard.

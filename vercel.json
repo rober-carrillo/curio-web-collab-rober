@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "installCommand": "cd curio-web && npm install",
+  "buildCommand": "cd curio-web && npm run build"
+}

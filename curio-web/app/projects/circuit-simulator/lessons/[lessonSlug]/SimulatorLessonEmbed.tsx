@@ -12,6 +12,8 @@ import {
 } from "@/app/lib/simpleTestTemplate";
 import Link from "next/link";
 import { BookOpen, StickyNote, Code, CircuitBoard } from "lucide-react";
+import CodeLessonBase from "@/src/lesson-core/CodeLessonBase";
+import { LESSON_STEPS_BEGINNER } from "@/src/projects/electric-status-board/lessons/codeBeg";
 
 const DEFAULT_PROJECT_ID = "simple-test";
 const STORAGE_PREFIX = "curio:circuit-simulator:lesson:panel:";
@@ -217,46 +219,41 @@ export default function SimulatorLessonEmbed({
         </button>
       </div>
 
-      {/* Panels grid */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 p-2 min-h-0 overflow-auto">
+      {/* Panels: vertical stack (like electric-status-board lesson layout) */}
+      <div className="flex-1 flex flex-col gap-2 p-2 min-h-0 overflow-y-auto">
         {visible.lesson && (
-          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col min-h-[280px]">
-            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50">
+          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col shrink-0 min-h-[320px]">
+            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50 shrink-0">
               Lesson
             </div>
-            <div className="flex-1 overflow-auto p-4 text-gray-700 text-sm">
-              <p className="mb-2">
-                This lesson uses the Curio circuit simulator. Use the buttons
-                above to show or hide the Lesson, Notes, Code editor, and
-                Visual circuit panels.
-              </p>
-              <p>
-                In the <strong>Code editor</strong> panel you can edit code and
-                run it. In the <strong>Visual circuit</strong> panel you can see
-                the circuit diagram. Your project is saved to your account.
-              </p>
+            <div className="flex-1 min-h-[280px] overflow-hidden">
+              <CodeLessonBase
+                lessonSteps={LESSON_STEPS_BEGINNER}
+                storagePrefix="curio:circuit-simulator:code-beg"
+                embedLessonOnly
+              />
             </div>
           </div>
         )}
         {visible.notes && (
-          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col min-h-[280px]">
-            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50">
+          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col shrink-0 min-h-[240px]">
+            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50 shrink-0">
               Notes
             </div>
             <textarea
               value={notes.value}
               onChange={notes.onChange}
               placeholder="Your notes for this lesson…"
-              className="flex-1 w-full p-3 text-sm resize-none border-0 focus:ring-0 focus:outline-none min-h-[200px]"
+              className="flex-1 w-full p-3 text-sm resize-none border-0 focus:ring-0 focus:outline-none min-h-[160px]"
             />
           </div>
         )}
         {visible.code && (
-          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col min-h-[280px]">
-            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50">
+          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col shrink-0 min-h-[320px]">
+            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50 shrink-0">
               Code editor
             </div>
-            <div className="flex-1 min-h-0">
+            <div className="flex-1 min-h-[280px]">
               <iframe
                 title="Simulator: Code editor"
                 src={codeEmbedUrl}
@@ -266,11 +263,11 @@ export default function SimulatorLessonEmbed({
           </div>
         )}
         {visible.diagram && (
-          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col min-h-[280px]">
-            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50">
+          <div className="border border-gray-200 rounded-lg bg-white overflow-hidden flex flex-col shrink-0 min-h-[320px]">
+            <div className="px-3 py-2 border-b border-gray-200 font-medium text-gray-800 bg-gray-50 shrink-0">
               Visual circuit
             </div>
-            <div className="flex-1 min-h-0">
+            <div className="flex-1 min-h-[280px]">
               <iframe
                 title="Simulator: Visual circuit"
                 src={diagramEmbedUrl}
@@ -280,7 +277,7 @@ export default function SimulatorLessonEmbed({
           </div>
         )}
         {!visible.lesson && !visible.notes && !visible.code && !visible.diagram && (
-          <div className="col-span-2 flex items-center justify-center text-gray-500 p-8">
+          <div className="flex items-center justify-center text-gray-500 p-8 shrink-0">
             Turn on at least one panel (Lesson, Notes, Code editor, or Visual
             circuit) using the buttons above.
           </div>

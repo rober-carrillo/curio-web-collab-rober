@@ -463,6 +463,7 @@ export default function CodeLessonBase({
   codingLessonSlug = "code-beg",
   circuitsLessonSlug = "circuit-beg",
   rightRail,
+  embedLessonOnly = false,
 }: any) {
   const router = useRouter();
 
@@ -1859,6 +1860,15 @@ const inlineRafRef = React.useRef<number | null>(null);
       )}
     </div>
   );
+
+  if (embedLessonOnly) {
+    return (
+      <div className="h-full min-h-0 overflow-y-auto bg-white">
+        {lessonHeader}
+        {lessonBody}
+      </div>
+    );
+  }
 
   return (
     <div className="h-full w-full bg-white overflow-hidden">

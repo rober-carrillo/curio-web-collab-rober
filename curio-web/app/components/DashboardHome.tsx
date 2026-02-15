@@ -830,7 +830,7 @@ useEffect(() => {
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Simulator projects (Arduino cloud) - first so it’s visible without scrolling */}
+        {/* Simple circuit project - first so it’s visible without scrolling */}
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Simple circuit project</h2>
           <p className="text-gray-600 text-sm mb-4">
@@ -843,12 +843,6 @@ useEffect(() => {
             >
               <Wrench className="w-5 h-5" />
               Simple circuit project
-            </Link>
-            <Link
-              href="/projects/simulator"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-gray-200 text-gray-800 rounded-xl font-medium hover:bg-gray-50 transition-colors"
-            >
-              Simulator projects (Arduino cloud)
             </Link>
           </div>
         </div>

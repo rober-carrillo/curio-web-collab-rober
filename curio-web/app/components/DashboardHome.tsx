@@ -832,26 +832,25 @@ useEffect(() => {
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Simulator projects (Arduino cloud) - first so it’s visible without scrolling */}
         <div className="mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Circuit simulator</h2>
-          <Link
-            href="/projects/simulator"
-            className="flex items-center gap-4 p-5 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center group-hover:bg-sky-200 transition-colors">
-              <Wrench className="w-7 h-7 text-sky-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-sky-700">
-                Simulator projects (Arduino cloud)
-              </h3>
-              <p className="text-gray-600 text-sm mt-1">
-                Create and open circuit projects. Edit diagrams and code; changes are saved to your account.
-              </p>
-            </div>
-            <span className="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-medium group-hover:bg-sky-700 transition-colors">
-              Open
-            </span>
-          </Link>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Simple circuit project</h2>
+          <p className="text-gray-600 text-sm mb-4">
+            Use the Curio circuit simulator (not Wokwi). Create and open projects; diagram and code are saved to your account.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/projects/circuit-simulator"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-sky-600 text-white rounded-xl font-medium hover:bg-sky-700 transition-colors"
+            >
+              <Wrench className="w-5 h-5" />
+              Simple circuit project
+            </Link>
+            <Link
+              href="/projects/simulator"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-gray-200 text-gray-800 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+            >
+              Simulator projects (Arduino cloud)
+            </Link>
+          </div>
         </div>
 
         {/* Tabs */}

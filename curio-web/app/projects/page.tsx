@@ -52,12 +52,20 @@ export default function ProjectsPage() {
         <p className="text-gray-600 mb-4">
           Choose a project to get started.
         </p>
-        <Link
-          href="/projects/circuit-simulator"
-          className="inline-block px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700"
-        >
-          Circuit simulator projects
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/projects/circuit-simulator"
+            className="inline-block px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700"
+          >
+            Circuit simulator projects
+          </Link>
+          <Link
+            href="/projects/summer-software"
+            className="inline-block px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700"
+          >
+            Summer software project
+          </Link>
+        </div>
       </main>
     </div>
   );

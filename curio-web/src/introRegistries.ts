@@ -1,5 +1,6 @@
 import { electricStatusBoardData } from "./projects/electric-status-board/lessons/intro/electricStatusBoardData";
 import { circuitSimulatorData } from "./projects/circuit-simulator/intro/circuitSimulatorData";
+import { summerSoftwareData } from "./projects/summer-software/intro/summerSoftwareData";
 
 export type Level = "beginner" | "intermediate" | "advanced";
 
@@ -23,6 +24,14 @@ export const INTRO_REGISTRIES: Record<
   },
   "circuit-simulator": {
     data: circuitSimulatorData,
+    levelToLessonSlug: {
+      beginner: "code-beg",
+      intermediate: "code-beg",
+      advanced: "code-beg",
+    },
+  },
+  "summer-software": {
+    data: summerSoftwareData,
     levelToLessonSlug: {
       beginner: "code-beg",
       intermediate: "code-beg",

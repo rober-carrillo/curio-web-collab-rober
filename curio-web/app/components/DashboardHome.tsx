@@ -838,7 +838,7 @@ useEffect(() => {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/projects/circuit-simulator"
+              href="/projects"
               className="inline-flex items-center gap-2 px-5 py-3 bg-sky-600 text-white rounded-xl font-medium hover:bg-sky-700 transition-colors"
             >
               <Wrench className="w-5 h-5" />
@@ -1107,7 +1107,7 @@ useEffect(() => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Project that uses our simulator (not Wokwi) */}
             <Link
-              href="/projects/circuit-simulator"
+              href="/projects"
               className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-lg hover:border-sky-200 transition-all cursor-pointer group"
             >
               <div className="w-full h-48 bg-sky-100 flex items-center justify-center">

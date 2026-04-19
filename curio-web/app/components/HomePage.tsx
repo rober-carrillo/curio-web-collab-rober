@@ -24,7 +24,7 @@ interface HomePageProps {
   onNavigateToDashboard: () => void; // you can keep this for "Browse projects" if you want
 }
 
-const categories = ["All", "Electronics", "Robotics", "IoT"];
+const categories = ["All", "Electronics", "Robotics", "IoT", "Software"];
 
 export function HomePage({ onNavigateToLogin, onNavigateToDashboard }: HomePageProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");

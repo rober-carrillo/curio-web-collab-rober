@@ -1,7 +1,7 @@
 // app/data/projects.tsx
 
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
-export type Category = "Electronics" | "Robotics" | "IoT";
+export type Category = "Electronics" | "Robotics" | "IoT" | "Software";
 
 export type Project = {
   // canonical fields (Figma-style)
@@ -154,6 +154,49 @@ export const PROJECTS: Project[] = [
     "OLED-based interface with button navigation",
   ],
 }),
+
+  withCompat({
+    id: 11,
+    slug: "summer-software",
+    title: "Summer software project",
+    description:
+      "A summer software template project. Build a small web app end-to-end: edit TypeScript and React in the browser, preview live, and save to your account.",
+    fullDescription:
+      "A template summer software project. Start from a ready-made scaffold, edit it in the browser, and ship your own small web app. Your work is saved to your account so you can continue on any device.",
+    difficulties: ["Beginner", "Intermediate", "Advanced"],
+    category: "Software",
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=768&q=80",
+    ageRange: "11-18 years",
+    hours: "5-10 hours",
+    materials: [
+      "A modern web browser",
+      "Curio account",
+    ],
+    skills: [
+      "TypeScript and React basics",
+      "Editing components and routes",
+      "Working with a project template",
+      "Using a browser-based editor",
+    ],
+    learningOutcomes: [
+      "Navigate a Next.js + TypeScript project template",
+      "Edit components, routes, and styles",
+      "Preview changes live in the browser",
+      "Save and reopen projects from your account",
+    ],
+    prerequisites: [
+      "No prior web development experience required",
+      "Basic computer skills",
+    ],
+    projectHighlights: [
+      "Start from a ready-made template",
+      "Browser-based editor — no local setup",
+      "Live preview of your changes",
+      "Projects saved to your account",
+    ],
+  }),
 
   withCompat({
     id: 3,
